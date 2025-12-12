@@ -1,19 +1,20 @@
 import requests
 import datetime as dt
+import os
 
 GENDER = "male"
 WEIGHT_KG = 95
 HEIGHT_CM = 190
 AGE = 27
 
-USERNAME = "d704d5d9b196c517c620df5b122070ad"
-PROJECTNAME = "nutriGpt"
-SHEETNAME = "workouts"
-
-APP_ID = "app_dc2270b189834ce78d8c8c66"
-API_KEY = "nix_live_1MhGt2bvaQjvXpb4e7b1TYgNpkHLzg60"
-
+USERNAME = os.environ["USERNAME"]
+PROJECTNAME = os.environ["PROJECTNAME"]
+SHEETNAME = os.environ["SHEETNAME"]
+APP_ID = os.environ["APP_ID"]
+API_KEY = os.environ["API_KEY"]
+SHEETY_TOKEN = os.environ["SHEETY_TOKEN"]
 NUTRITION_ENDPOINT ="https://app.100daysofpython.dev"
+
 SHEETY_ENDPOINT = f"https://api.sheety.co/{USERNAME}/{PROJECTNAME}/{SHEETNAME}"
 
 server_online = False
@@ -24,6 +25,9 @@ headers = {
     "Content-Type": "application/json",
     "x-app-id": APP_ID,
     "x-app-key":API_KEY
+}
+sheety_headers = {
+"Authorization": SHEETY_TOKEN
 }
 
 exercise_params = {
@@ -54,7 +58,7 @@ if server_online:
     data = response.json()
     print(data["exercises"])
 
-    response = requests.get(url=SHEETY_ENDPOINT)
+    response = requests.get(url=SHEETY_ENDPOINT, headers=sheety_headers)
     data2 = response.json()
     print(data2)
 
@@ -84,7 +88,7 @@ if server_online:
         }
     }
 
-    response = requests.post(url=SHEETY_ENDPOINT, json=workout_param)
+    response = requests.post(url=SHEETY_ENDPOINT, json=workout_param, headers=sheety_headers)
     print(response.text)
 
 else:
